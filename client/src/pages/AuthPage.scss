@@ -1,0 +1,49 @@
+@import '../styles/variables';
+
+.auth-page {
+  min-height: calc(100vh - 92px);
+  @include flex-center;
+  padding: 48px 24px;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba($coral, 0.08) 0%, transparent 50%),
+    $parchment;
+}
+
+.auth-card {
+  background: $surface;
+  padding: 52px 44px;
+  border-radius: $radius-xl;
+  border: 1px solid $border;
+  box-shadow: $shadow;
+  width: 100%;
+  max-width: 440px;
+
+  h1 {
+    font-family: $font-display;
+    font-size: 2rem;
+    font-weight: 600;
+    color: $ink;
+    margin-bottom: 8px;
+    text-align: center;
+    letter-spacing: -0.02em;
+  }
+
+  > p {
+    text-align: center;
+    color: $slate;
+    margin-bottom: 32px;
+    font-size: 0.92rem;
+  }
+
+  &__footer {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 0.88rem;
+    color: $slate;
+
+    a {
+      color: $coral;
+      font-weight: 700;
+    }
+  }
+}

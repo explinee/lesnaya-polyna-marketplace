@@ -1,0 +1,167 @@
+@import '../styles/variables';
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 36px;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.checkout-form {
+  background: $surface;
+  padding: 40px;
+  border-radius: $radius-xl;
+  border: 1px solid $border;
+}
+
+.checkout-section {
+  margin-bottom: 36px;
+
+  h3 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $coral;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid $border;
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.option-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkout-payment-info {
+  background: $parchment;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 20px 24px;
+
+  strong {
+    display: block;
+    font-size: 1rem;
+    color: $ink;
+    margin-bottom: 6px;
+  }
+
+  p {
+    font-size: 0.9rem;
+    color: $slate;
+    margin: 0;
+  }
+}
+
+.checkout-payment-note {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: $slate;
+  line-height: 1.5;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  border: 1.5px solid $border-strong;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  input {
+    display: none;
+  }
+
+  strong {
+    display: block;
+    font-size: 0.92rem;
+    color: $ink;
+  }
+
+  span {
+    font-size: 0.84rem;
+    color: $slate;
+  }
+
+  &:hover {
+    border-color: rgba($pine-mid, 0.4);
+  }
+
+  &.active {
+    border-color: $pine-mid;
+    background: rgba($pine-mid, 0.06);
+    box-shadow: 0 0 0 3px rgba($pine-mid, 0.1);
+  }
+}
+
+.checkout-summary {
+  background: $parchment;
+  padding: 36px;
+  border-radius: $radius-xl;
+  border: 1px solid $border;
+  position: sticky;
+  top: 100px;
+
+  h3 {
+    font-family: $font-display;
+    font-size: 1.3rem;
+    color: $ink;
+    margin-bottom: 22px;
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid $border;
+    font-size: 0.88rem;
+
+    span:first-child {
+      color: $slate;
+      flex: 1;
+    }
+
+    span:last-child {
+      font-weight: 600;
+      color: $ink;
+    }
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    font-size: 0.92rem;
+    color: $slate;
+  }
+
+  &__total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 18px;
+    border-top: 2px solid $border-strong;
+    font-family: $font-display;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: $ink;
+  }
+}

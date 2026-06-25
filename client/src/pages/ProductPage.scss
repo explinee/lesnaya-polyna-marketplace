@@ -1,0 +1,274 @@
+@import '../styles/variables';
+
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  margin-bottom: 64px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  &__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__main {
+    background: $surface;
+    border-radius: $radius-xl;
+    overflow: hidden;
+    border: 1px solid $border;
+
+    img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+  }
+
+  &__thumbs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    button {
+      width: 72px;
+      height: 72px;
+      padding: 0;
+      border: 2px solid $border;
+      border-radius: $radius;
+      overflow: hidden;
+      cursor: pointer;
+      background: $surface;
+      transition: all $transition-fast;
+
+      &.active {
+        border-color: $coral;
+        box-shadow: 0 0 0 2px rgba($coral, 0.2);
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  &__category {
+    @include section-label;
+    font-size: 0.68rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h1 {
+    font-family: $font-display;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 600;
+    color: $ink;
+    margin: 10px 0 18px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    font-size: 0.88rem;
+    color: $slate;
+  }
+
+  &__price {
+    font-family: $font-display;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: $coral;
+    margin-bottom: 24px;
+  }
+
+  &__desc {
+    color: $slate;
+    line-height: 1.8;
+    margin-bottom: 28px;
+    font-size: 0.98rem;
+  }
+
+  &__specs {
+    margin-bottom: 28px;
+    background: $parchment;
+    border-radius: $radius-lg;
+    padding: 24px;
+
+    h3 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: $coral;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      td {
+        padding: 12px 0;
+        border-bottom: 1px solid $border;
+        font-size: 0.9rem;
+
+        &:first-child {
+          color: $slate;
+          width: 40%;
+          font-weight: 500;
+        }
+
+        &:last-child {
+          font-weight: 600;
+          color: $ink;
+        }
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  &__stock {
+    font-size: 0.88rem;
+    color: $pine-mid;
+    font-weight: 600;
+
+    &--out {
+      color: #c0392b;
+    }
+  }
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid $border-strong;
+  border-radius: $radius-pill;
+  overflow: hidden;
+
+  button {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: $parchment;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background $transition-fast;
+    color: $ink;
+
+    &:hover {
+      background: $parchment-dark;
+    }
+  }
+
+  span {
+    width: 48px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+}
+
+.product-reviews {
+  background: $surface;
+  border-radius: $radius-xl;
+  padding: 44px;
+  border: 1px solid $border;
+
+  h2 {
+    font-family: $font-display;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: $ink;
+    margin-bottom: 32px;
+  }
+}
+
+.review-form {
+  background: $parchment;
+  padding: 28px;
+  border-radius: $radius-lg;
+  margin-bottom: 32px;
+  border: 1px solid $border;
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: $ink;
+  }
+}
+
+.review-login-hint {
+  margin-bottom: 28px;
+  color: $slate;
+
+  a {
+    color: $coral;
+    font-weight: 700;
+  }
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.review-item {
+  padding: 24px 0;
+  border-bottom: 1px solid $border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  &__date {
+    font-size: 0.8rem;
+    color: $slate-light;
+    margin-left: auto;
+  }
+
+  p {
+    color: $slate;
+    line-height: 1.7;
+    font-size: 0.94rem;
+  }
+}
+
+.no-reviews {
+  color: $slate-light;
+  text-align: center;
+  padding: 32px;
+}

@@ -1,0 +1,8 @@
+server/uploads/*
+!server/uploads/.gitkeep
+server/.mongo-data/
+node_modules/
+dist/
+.env
+*.log
+.DS_Store

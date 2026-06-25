@@ -1,0 +1,125 @@
+@import '../styles/variables';
+
+.footer {
+  margin-top: auto;
+  background: $forest-deep;
+  color: rgba($white, 0.78);
+
+  &__top {
+    padding: 72px 0 56px;
+    border-top: 3px solid $pine-light;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    gap: 48px;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    @media (max-width: 500px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: $font-display;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: $white;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+    transition: opacity $transition-fast;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  &__logo-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+
+  &__brand p {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    opacity: 0.65;
+    max-width: 300px;
+  }
+
+  &__social {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+
+    span {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba($white, 0.2);
+      @include flex-center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all $transition-fast;
+
+      &:hover {
+        background: $pine-mid;
+        border-color: $pine-mid;
+        color: $white;
+      }
+    }
+  }
+
+  &__col h4 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $amber;
+    margin-bottom: 20px;
+  }
+
+  &__col ul li {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+
+    a {
+      opacity: 0.7;
+      transition: all $transition-fast;
+
+      &:hover {
+        opacity: 1;
+        color: $white;
+      }
+    }
+  }
+
+  &__contacts li {
+    opacity: 0.7;
+    line-height: 1.6;
+  }
+
+  &__bottom {
+    border-top: 1px solid rgba($white, 0.08);
+    padding: 22px 0;
+  }
+
+  &__bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    opacity: 0.45;
+  }
+}

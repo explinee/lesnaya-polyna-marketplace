@@ -1,0 +1,220 @@
+// —— Design system: «Природа» — зелёный, коричневый, бежевый ——
+
+$ink: #2c3528;
+$ink-soft: #3d4a38;
+$forest-deep: #243d32;
+
+$parchment: #f5efe3;
+$parchment-dark: #e6dcc8;
+$surface: #fffdf8;
+
+$bark: #8b6342;
+$bark-hover: #735233;
+$bark-glow: rgba(139, 99, 66, 0.24);
+
+$coral: $bark;
+$coral-hover: $bark-hover;
+$coral-glow: $bark-glow;
+
+$pine: #2f5d42;
+$pine-mid: #3f7356;
+$pine-light: #5a916b;
+$teal: #6d8f62;
+
+$amber: #c4a35a;
+$slate: #6d7568;
+$slate-light: #9a9f93;
+
+$white: #ffffff;
+$text: $ink;
+$text-muted: $slate;
+
+$border: rgba($ink, 0.09);
+$border-strong: rgba($ink, 0.15);
+
+$shadow-sm: 0 2px 8px rgba($ink, 0.05);
+$shadow: 0 8px 32px rgba($ink, 0.08);
+$shadow-lg: 0 24px 64px rgba($ink, 0.12);
+$shadow-glow: 0 8px 32px $bark-glow;
+
+$radius-sm: 8px;
+$radius: 14px;
+$radius-lg: 22px;
+$radius-xl: 32px;
+$radius-pill: 999px;
+
+$transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+$transition-fast: 0.2s ease;
+
+$font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+$font-display: 'Cormorant Garamond', Georgia, serif;
+
+// Legacy aliases (pages use these)
+$forest-dark: $ink;
+$forest: $pine;
+$forest-light: $pine-mid;
+$sage: $teal;
+$earth: $bark;
+$earth-light: $amber;
+$cream: $parchment;
+$beige: $parchment-dark;
+$sand: $parchment-dark;
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 28px;
+
+  @media (max-width: 768px) {
+    padding: 0 20px;
+  }
+}
+
+@mixin card {
+  background: $surface;
+  border-radius: $radius-lg;
+  border: 1px solid $border;
+  box-shadow: $shadow-sm;
+  transition: transform $transition, box-shadow $transition, border-color $transition;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: $shadow;
+    border-color: $border-strong;
+  }
+}
+
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 32px;
+  border: none;
+  border-radius: $radius-pill;
+  font-family: $font-body;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all $transition;
+  text-decoration: none;
+}
+
+@mixin btn-primary {
+  @include btn-base;
+  background: $pine-mid;
+  color: $white;
+  box-shadow: 0 8px 28px rgba($pine-mid, 0.28);
+
+  &:hover {
+    background: $pine;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 36px rgba($pine, 0.32);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@mixin btn-outline {
+  @include btn-base;
+  background: transparent;
+  color: $ink;
+  border: 1.5px solid $border-strong;
+
+  &:hover {
+    background: $pine;
+    color: $white;
+    border-color: $pine;
+  }
+}
+
+@mixin btn-ghost {
+  @include btn-base;
+  background: rgba($white, 0.1);
+  color: $white;
+  border: 1.5px solid rgba($white, 0.32);
+  backdrop-filter: blur(8px);
+
+  &:hover {
+    background: $parchment;
+    color: $ink;
+    border-color: $parchment;
+  }
+}
+
+@mixin input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1.5px solid $border-strong;
+  border-radius: $radius;
+  font-family: $font-body;
+  font-size: 0.95rem;
+  background: $surface;
+  color: $text;
+  transition: border-color $transition, box-shadow $transition;
+
+  &:focus {
+    outline: none;
+    border-color: $pine-mid;
+    box-shadow: 0 0 0 4px rgba($pine-mid, 0.14);
+  }
+
+  &::placeholder {
+    color: $slate-light;
+  }
+}
+
+@mixin section-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $bark;
+  margin-bottom: 12px;
+}
+
+@mixin page-hero {
+  background: $forest-deep;
+  color: $white;
+  padding: 72px 0 64px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 100%, rgba($pine-mid, 0.4) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 20%, rgba($bark, 0.12) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  h1 {
+    font-family: $font-display;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  p {
+    opacity: 0.75;
+    font-size: 1.05rem;
+    position: relative;
+  }
+}

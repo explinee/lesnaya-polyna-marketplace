@@ -1,0 +1,151 @@
+@import '../styles/variables';
+
+.catalog-page {
+  overflow: visible;
+}
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 36px;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.catalog-filters {
+  background: $surface;
+  border-radius: $radius-lg;
+  padding: 28px;
+  border: 1px solid $border;
+  position: sticky;
+  top: 88px;
+  align-self: start;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  z-index: 10;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $border-strong;
+    border-radius: 4px;
+  }
+
+  h3 {
+    font-family: $font-display;
+    font-size: 1.25rem;
+    color: $ink;
+    margin-bottom: 20px;
+  }
+
+  h4 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $coral;
+    margin: 28px 0 12px;
+  }
+
+  &__categories {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    > button:first-of-type {
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: $radius;
+      font-family: $font-body;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all $transition-fast;
+      color: $slate;
+
+      &:hover,
+      &.active {
+        background: rgba($coral, 0.08);
+        color: $ink;
+        font-weight: 600;
+      }
+    }
+  }
+
+  &__cat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: $radius;
+    font-family: $font-body;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all $transition-fast;
+    color: $slate;
+    width: 100%;
+
+    img {
+      background: $parchment;
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    &:hover,
+    &.active {
+      background: rgba($coral, 0.08);
+      color: $ink;
+      font-weight: 600;
+    }
+  }
+}
+
+.catalog-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 28px;
+
+  select {
+    @include input;
+    width: auto;
+    padding: 10px 18px;
+    font-size: 0.88rem;
+    border-radius: $radius-pill;
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 48px;
+
+  button {
+    min-width: 42px;
+    height: 42px;
+    border: 1.5px solid $border-strong;
+    border-radius: 50%;
+    background: $surface;
+    font-family: $font-body;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &:hover,
+    &.active {
+      background: $ink;
+      color: $white;
+      border-color: $ink;
+    }
+  }
+}

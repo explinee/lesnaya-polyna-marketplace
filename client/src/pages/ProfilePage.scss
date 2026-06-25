@@ -1,0 +1,209 @@
+@import '../styles/variables';
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  align-items: start;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  @media (max-width: 768px) {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  button {
+    background: $surface;
+    border: 1px solid $border;
+    text-align: left;
+    padding: 14px 20px;
+    border-radius: $radius-lg;
+    font-family: $font-body;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all $transition-fast;
+    white-space: nowrap;
+    color: $slate;
+
+    &:hover {
+      border-color: $border-strong;
+      color: $ink;
+    }
+
+    &.active {
+      background: $ink;
+      color: $white;
+      border-color: $ink;
+    }
+  }
+}
+
+.profile-content {
+  background: $surface;
+  padding: 40px;
+  border-radius: $radius-xl;
+  border: 1px solid $border;
+
+  h2 {
+    font-family: $font-display;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: $ink;
+    margin-bottom: 28px;
+  }
+}
+
+.profile-form {
+  max-width: 480px;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.order-card {
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 22px 24px;
+  transition: border-color $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  &__date {
+    display: block;
+    font-size: 0.82rem;
+    color: $slate-light;
+    margin-top: 4px;
+  }
+
+  &__items {
+    margin-bottom: 14px;
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 0.88rem;
+    color: $slate;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid $border;
+    font-size: 0.9rem;
+
+    strong {
+      font-family: $font-display;
+      font-size: 1.2rem;
+      color: $ink;
+    }
+  }
+
+  &__pay {
+    margin-top: 14px;
+  }
+
+  &__review-hint {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    a {
+      font-size: 0.84rem;
+      color: $coral;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.order-status {
+  padding: 5px 14px;
+  border-radius: $radius-pill;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  &--new { background: rgba(#3b82f6, 0.12); color: #1d4ed8; }
+  &--processing { background: rgba($amber, 0.15); color: #b45309; }
+  &--shipped { background: rgba($pine-mid, 0.12); color: $pine; }
+  &--delivered { background: rgba($teal, 0.12); color: $pine-mid; }
+  &--cancelled { background: rgba(#ef4444, 0.1); color: #b91c1c; }
+}
+
+.profile-reviews-desc {
+  color: $slate;
+  margin-bottom: 24px;
+  font-size: 0.92rem;
+}
+
+.profile-reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-review-form {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 24px;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+
+    img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: $radius;
+      background: $parchment;
+    }
+
+    strong {
+      display: block;
+      color: $ink;
+      margin-bottom: 4px;
+    }
+
+    a {
+      font-size: 0.84rem;
+      color: $pine-mid;
+      font-weight: 600;
+    }
+  }
+}

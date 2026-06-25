@@ -1,0 +1,414 @@
+@import '../styles/variables';
+
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+
+  button {
+    background: $white;
+    border: 2px solid $border;
+    padding: 12px 24px;
+    border-radius: $radius;
+    font-family: $font-body;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all $transition;
+
+    &:hover,
+    &.active {
+      background: $ink;
+      color: $white;
+      border-color: $ink;
+    }
+  }
+}
+
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 32px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-card {
+  background: $white;
+  padding: 32px;
+  border-radius: $radius-lg;
+  box-shadow: $shadow;
+  text-align: center;
+
+  &__value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: $coral;
+    margin-bottom: 4px;
+  }
+
+  &__label {
+    font-size: 0.9rem;
+    color: $text-muted;
+  }
+}
+
+.stats-chart {
+  background: $white;
+  padding: 32px;
+  border-radius: $radius-lg;
+  box-shadow: $shadow;
+  margin-bottom: 24px;
+
+  h3 {
+    margin-bottom: 24px;
+    color: $ink;
+  }
+}
+
+.stats-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 200px;
+  padding-top: 20px;
+}
+
+.stats-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+
+  &__fill {
+    width: 100%;
+    max-width: 60px;
+    background: linear-gradient(180deg, $sage, $forest);
+    border-radius: 6px 6px 0 0;
+    min-height: 4px;
+    transition: height 0.5s ease;
+  }
+
+  &__label {
+    font-size: 0.7rem;
+    color: $text-muted;
+    margin-top: 8px;
+  }
+
+  &__value {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: $coral;
+    margin-top: 2px;
+  }
+}
+
+.stats-recent {
+  background: $white;
+  padding: 32px;
+  border-radius: $radius-lg;
+  box-shadow: $shadow;
+
+  h3 {
+    margin-bottom: 16px;
+    color: $ink;
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid $border;
+    font-size: 0.9rem;
+  }
+}
+
+.admin-products,
+.admin-blog {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.admin-form {
+  background: $white;
+  padding: 32px;
+  border-radius: $radius-lg;
+  box-shadow: $shadow;
+
+  h3 {
+    margin-bottom: 20px;
+    color: $ink;
+  }
+
+  &__content {
+    font-family: ui-monospace, 'Cascadia Code', monospace;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 12px;
+  }
+}
+
+.char-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.admin-table-wrap {
+  background: $white;
+  padding: 32px;
+  border-radius: $radius-lg;
+  box-shadow: $shadow;
+  overflow-x: auto;
+
+  h3 {
+    margin-bottom: 16px;
+    color: $ink;
+  }
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid $border;
+  }
+
+  th {
+    font-weight: 600;
+    color: $ink;
+    background: $cream;
+  }
+
+  &__product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: $cream;
+      flex-shrink: 0;
+    }
+  }
+
+  &__blog {
+    align-items: flex-start;
+
+    strong {
+      display: block;
+      color: $ink;
+      margin-bottom: 4px;
+    }
+  }
+
+  &__excerpt {
+    display: block;
+    font-size: 0.8rem;
+    color: $text-muted;
+    line-height: 1.4;
+    max-width: 360px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    a,
+    button {
+      background: none;
+      border: none;
+      color: $coral;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: $font-body;
+      font-size: 0.85rem;
+      text-decoration: none;
+
+      &:hover { text-decoration: underline; }
+
+      &.danger { color: #c0392b; }
+    }
+  }
+}
+
+.admin-empty {
+  color: $text-muted;
+  text-align: center;
+  padding: 32px;
+}
+
+.admin-orders {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-order-card {
+  background: $white;
+  padding: 24px;
+  border-radius: $radius-lg;
+  box-shadow: $shadow;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    span {
+      display: block;
+      font-size: 0.85rem;
+      color: $text-muted;
+    }
+
+    select {
+      @include input;
+      width: auto;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+  }
+
+  &__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+
+    span {
+      background: $cream;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid $border;
+    font-size: 0.9rem;
+
+    strong { color: $forest; }
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.image-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+
+  &__input {
+    display: none;
+  }
+
+  &__btn {
+    cursor: pointer;
+    margin: 0;
+  }
+
+  &__hint {
+    font-size: 0.85rem;
+    color: $text-muted;
+  }
+
+  &__name {
+    font-size: 0.85rem;
+    color: $coral;
+    font-weight: 500;
+  }
+
+  &__preview {
+    width: 100%;
+    margin-top: 12px;
+
+    img {
+      max-width: 200px;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: $radius;
+      border: 2px solid $border;
+      background: $cream;
+    }
+  }
+
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  &__thumb {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    border-radius: $radius;
+    overflow: hidden;
+    border: 2px solid $border;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    button {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 50%;
+      background: rgba($ink, 0.75);
+      color: $white;
+      font-size: 0.75rem;
+      cursor: pointer;
+      @include flex-center;
+
+      &:hover {
+        background: $coral;
+      }
+    }
+
+    &--new {
+      border-color: rgba($coral, 0.4);
+    }
+  }
+}

@@ -1,0 +1,64 @@
+@import '../styles/variables';
+
+.blog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.blog-list-item {
+  @include card;
+  display: flex;
+  align-items: center;
+  padding: 32px 36px;
+  gap: 24px;
+  border-radius: $radius-xl;
+
+  &__date {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $coral;
+  }
+
+  h2 {
+    font-family: $font-display;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: $ink;
+    margin: 10px 0;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    color: $slate;
+    line-height: 1.65;
+    font-size: 0.92rem;
+  }
+
+  &__tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  &__arrow {
+    font-size: 1.4rem;
+    color: $coral;
+    flex-shrink: 0;
+    transition: transform $transition;
+  }
+
+  &:hover &__arrow {
+    transform: translateX(8px);
+  }
+
+  &__content {
+    flex: 1;
+  }
+}

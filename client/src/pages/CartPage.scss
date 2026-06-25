@@ -1,0 +1,142 @@
+@import '../styles/variables';
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 36px;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 100px 1fr auto auto auto;
+  gap: 20px;
+  align-items: center;
+  background: $surface;
+  padding: 20px 24px;
+  border-radius: $radius-lg;
+  border: 1px solid $border;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 80px 1fr;
+
+    .quantity-control,
+    .cart-item__total,
+    .cart-item__remove {
+      grid-column: 2;
+    }
+  }
+
+  img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: $radius;
+    background: $parchment;
+  }
+
+  &__name {
+    font-weight: 700;
+    color: $ink;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+
+    &:hover {
+      color: $coral;
+    }
+  }
+
+  &__price {
+    font-size: 0.88rem;
+    color: $slate;
+  }
+
+  &__total {
+    font-family: $font-display;
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: $ink;
+    white-space: nowrap;
+  }
+
+  &__remove {
+    background: none;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1rem;
+    color: $slate-light;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &:hover {
+      background: #fef2f0;
+      color: #c0392b;
+    }
+  }
+}
+
+.cart-summary {
+  background: $ink;
+  color: $white;
+  padding: 36px;
+  border-radius: $radius-xl;
+  position: sticky;
+  top: 100px;
+
+  h3 {
+    font-family: $font-display;
+    font-size: 1.4rem;
+    margin-bottom: 24px;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+    opacity: 0.7;
+  }
+
+  &__total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 18px;
+    margin-top: 8px;
+    border-top: 1px solid rgba($white, 0.15);
+    font-family: $font-display;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .btn-primary {
+    margin-top: 24px;
+    width: 100%;
+  }
+
+  &__continue {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: rgba($white, 0.55);
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $white;
+    }
+  }
+}

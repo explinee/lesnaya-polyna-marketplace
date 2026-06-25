@@ -1,0 +1,97 @@
+@import '../styles/variables';
+
+.order-success {
+  padding: 80px 0;
+  min-height: calc(100vh - 200px);
+  @include flex-center;
+
+  &__card {
+    background: $surface;
+    padding: 56px 48px;
+    border-radius: $radius-xl;
+    border: 1px solid $border;
+    box-shadow: $shadow;
+    text-align: center;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  &__icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $pine-mid, $teal);
+    color: $white;
+    font-size: 1.8rem;
+    @include flex-center;
+    margin: 0 auto 28px;
+
+    &--pending {
+      background: linear-gradient(135deg, $bark, $amber);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+  }
+
+  h1 {
+    font-family: $font-display;
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: $ink;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: $slate;
+    margin-bottom: 8px;
+  }
+
+  &__info {
+    margin: 24px 0 32px !important;
+    font-size: 0.94rem;
+  }
+
+  &__checking {
+    font-size: 0.9rem;
+    color: $pine-mid;
+    margin-bottom: 16px !important;
+  }
+
+  &__details {
+    text-align: left;
+    background: $parchment;
+    padding: 24px 28px;
+    border-radius: $radius-lg;
+    margin-bottom: 32px;
+    border: 1px solid $border;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    font-size: 0.9rem;
+
+    span:first-child { color: $slate; }
+    span:last-child { font-weight: 600; color: $ink; }
+  }
+
+  &__total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 14px;
+    margin-top: 10px;
+    border-top: 2px solid $border-strong;
+    font-family: $font-display;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: $ink;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
